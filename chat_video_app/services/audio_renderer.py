@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import importlib.util
 import json
 import math
 import os
@@ -304,8 +305,20 @@ def _generate_omnivoice_line_wav(
     env["PATH"] = ffmpeg_dir if not env.get("PATH") else f"{ffmpeg_dir}{os.pathsep}{env['PATH']}"
     repo_root = _omnivoice_repo_root()
     if repo_root.exists():
+        package_root = repo_root / "omnivoice"
+        if not package_root.exists():
+            raise RuntimeError(
+                f"Tim thay folder OmniVoice tai {repo_root}, nhung thieu package omnivoice/. "
+                "Neu dang chay tren Colab, clone/cai OmniVoice lai bang lenh trong COLAB_BACKEND.md."
+            )
         current_pythonpath = env.get("PYTHONPATH", "")
         env["PYTHONPATH"] = str(repo_root) if not current_pythonpath else f"{repo_root}{os.pathsep}{current_pythonpath}"
+    elif importlib.util.find_spec("omnivoice") is None:
+        raise RuntimeError(
+            "Chua cai OmniVoice vao Python runtime hien tai. "
+            "Tren Colab hay chay: git clone https://github.com/k2-fsa/OmniVoice.git OmniVoice "
+            "roi pip install -e OmniVoice, sau do restart Flask server."
+        )
 
     result = subprocess.run(command, capture_output=True, text=True, env=env)
     if result.returncode != 0:
