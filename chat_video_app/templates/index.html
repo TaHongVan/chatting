@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat Video Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="editor-panel">
+        <div class="brand-row">
+          <div>
+            <p class="eyebrow">Python video generator</p>
+            <h1>Chat Video Studio</h1>
+          </div>
+          <button id="renderBtn" class="primary-btn" type="button">Xuất MP4</button>
+        </div>
+
+        <label class="field-label" for="promptInput">Prompt đoạn chat</label>
+        <textarea id="promptInput" spellcheck="false">0.0 | ba | Em chào Cô Ba!
+1.1 | em | Chào em. Em cần gì hả?
+2.5 | ba | Bên Cô Ba có lớp Xây Kênh Bán Hàng cho người mới không ạ?
+4.2 | em | (Đang gõ... 5 giây)
+9.2 | em | Có em, để chị nói trợ lý gửi tin cho em.
+10.5 | ba | (Đã xem nhưng 2 phút sau mới rep)
+130.5 | ba | Dạ vâng 🙂</textarea>
+        <div class="actions-row">
+          <button id="parseBtn" type="button">Tách thành chat</button>
+          <label class="upload-btn">
+            Đọc ảnh bằng Gemini
+            <input id="chatImageInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <label class="upload-btn">
+            Đổi nền
+            <input id="backgroundInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <span id="statusText" class="status-text">Sẵn sàng</span>
+        </div>
+
+        <div class="settings-grid">
+          <label>
+            Rộng
+            <input id="widthInput" type="number" min="360" step="10" value="720">
+          </label>
+          <label>
+            Cao
+            <input id="heightInput" type="number" min="640" step="10" value="1280">
+          </label>
+          <label>
+            FPS
+            <input id="fpsInput" type="number" min="8" max="60" value="15">
+          </label>
+          <label class="check-label">
+            <input id="narrationInput" type="checkbox" checked>
+            Giọng đọc
+          </label>
+        </div>
+
+        <div class="voice-panel">
+          <div class="voice-head">
+            <span>Tên</span>
+            <span>Voice</span>
+            <span>Ngữ điệu</span>
+            <span>Ghi chú phong cách</span>
+          </div>
+          <div id="voiceList" class="voice-list"></div>
+        </div>
+
+        <div class="table-head">
+          <span>Loại</span>
+          <span>Tên</span>
+          <span>Bên</span>
+          <span>Bắt đầu</span>
+          <span>Giây</span>
+          <span>Nội dung</span>
+          <span></span>
+        </div>
+        <div id="messageList" class="message-list"></div>
+        <div class="add-row">
+          <button id="addMessageBtn" class="ghost-btn" type="button">Thêm tin nhắn</button>
+          <button id="addTypingBtn" class="ghost-btn" type="button">Thêm đang gõ</button>
+          <button id="addSeenBtn" class="ghost-btn" type="button">Thêm đã xem</button>
+        </div>
+      </section>
+
+      <section class="preview-panel">
+        <div class="phone-frame">
+          <div id="chatPreview" class="chat-preview"></div>
+        </div>
+        <video id="resultVideo" class="result-video" controls hidden></video>
+        <a id="downloadLink" class="download-link" href="#" hidden>Tải video MP4</a>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
